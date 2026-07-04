@@ -24,7 +24,7 @@ steps:
 - task: Gradle@4
   inputs:
     gradleWrapperFile: 'gradlew'  # Path to your Gradle wrapper
-    tasks: 'test'  # Replace with the tasks you want to run
+    tasks: 'publish'  # Replace with the tasks you want to run
     publishJUnitResults: true
     testResultsFiles: '**/TEST-*.xml'  # Updated pattern for test result files
     javaHomeOption: 'Path'
