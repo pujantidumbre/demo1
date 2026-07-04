@@ -22,7 +22,11 @@ steps:
   inputs:
     testResultsFormat: 'JUnit'
     testResultsFiles: '**/TEST-*.xml'
-
+- script: |
+    export JAVA_HOME=$JAVA_HOME
+    export PATH=$JAVA_HOME/bin:$PATH
+    ./gradlew publish
+  displayName: Publish
 - task: Gradle@4
   inputs:
     gradleWrapperFile: 'gradlew'  # Path to your Gradle wrapper
