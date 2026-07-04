@@ -18,7 +18,7 @@ steps:
     testResultsFiles: '**/TEST-*.xml'  # Updated pattern for test result files
     javaHomeOption: 'Path'
     jdkDirectory: '/Library/Java/JavaVirtualMachines/jdk-26.jdk/Contents/Home'
-    jdkVersionOption: '21'  # Replace with your JDK version
+    jdkVersionOption: '26'  # Replace with your JDK version
     jdkArchitectureOption: 'x64'
 - task: WhiteSource@21
   inputs:
