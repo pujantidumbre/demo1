@@ -16,7 +16,6 @@ steps:
     tasks: 'build'  # Replace with the tasks you want to run
     publishJUnitResults: true
     testResultsFiles: '**/TEST-*.xml'  # Updated pattern for test result files
-    javaHomeOption: 'JDKVersion'
     javaHomeOption: 'Path'
     jdkDirectory: '/Library/Java/JavaVirtualMachines/jdk-26.jdk/Contents/Home'
     jdkVersionOption: '21'  # Replace with your JDK version
