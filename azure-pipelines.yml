@@ -18,8 +18,25 @@ steps:
     testResultsFiles: '**/TEST-*.xml'  # Updated pattern for test result files
     javaHomeOption: 'Path'
     jdkDirectory: '/Library/Java/JavaVirtualMachines/jdk-26.jdk/Contents/Home'
-    jdkVersionOption: '26'  # Replace with your JDK version
-    jdkArchitectureOption: 'x64'
+- task: PublishTestResults@2
+  inputs:
+    testResultsFormat: 'JUnit'
+    testResultsFiles: '**/TEST-*.xml'
+- script: |
+    export JAVA_HOME=$JAVA_HOME
+    export PATH=$JAVA_HOME/bin:$PATH
+    ./gradlew publish
+  displayName: Publish
+- task: Gradle@4
+  inputs:
+    gradleWrapperFile: 'gradlew'  # Path to your Gradle wrapper
+    tasks: 'publish'  # Replace with the tasks you want to run
+    publishJUnitResults: true
+    testResultsFiles: '**/TEST-*.xml'  # Updated pattern for test result files
+    javaHomeOption: 'Path'
+    jdkDirectory: '/Library/Java/JavaVirtualMachines/jdk-26.jdk/Contents/Home'
+ 
+
 - task: WhiteSource@21
   inputs:
     cwd: '$(System.DefaultWorkingDirectory)'
