@@ -12,27 +12,29 @@ java {
 	toolchain {
 		languageVersion = JavaLanguageVersion.of(26)
 	}
+	withSourcesJar()
 }
 
 repositories {
 	mavenCentral()
 }
 
-maven {
-  url 'https://pkgs.dev.azure.com/mydevopsorg0149/azure-az-400/_packaging/az-400/maven/v1'
-  name 'az-400'
-  credentials(PasswordCredentials)
-  authentication {
-      basic(BasicAuthentication)
-  }
-}
-
 publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            from components.java
-        }
-    }
+	publications {
+		mavenJava(MavenPublication) {
+			from components.java
+		}
+	}
+	repositories {
+		maven {
+			name = 'az-400'
+			url = uri('https://pkgs.dev.azure.com/mydevopsorg0149/azure-az-400/_packaging/az-400/maven/v1')
+			credentials(PasswordCredentials)
+			authentication {
+				basic(BasicAuthentication)
+			}
+		}
+	}
 }
 
 dependencies {
