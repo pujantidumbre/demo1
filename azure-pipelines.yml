@@ -17,6 +17,8 @@ steps:
     publishJUnitResults: true
     testResultsFiles: '**/TEST-*.xml'  # Updated pattern for test result files
     javaHomeOption: 'JDKVersion'
+    javaHomeOption: 'Path'
+    jdkDirectory: '/Library/Java/JavaVirtualMachines/jdk-26.jdk/Contents/Home'
     jdkVersionOption: '21'  # Replace with your JDK version
     jdkArchitectureOption: 'x64'
 - task: WhiteSource@21
