@@ -19,3 +19,7 @@ steps:
     javaHomeOption: 'JDKVersion'
     jdkVersionOption: '21'  # Replace with your JDK version
     jdkArchitectureOption: 'x64'
+- task: WhiteSource@21
+  inputs:
+    cwd: '$(System.DefaultWorkingDirectory)'
+    projectName: 'azure-az-400'
